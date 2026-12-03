@@ -19,13 +19,7 @@ public class AtmService {
         return true;
     }
 
-    public static void showMenu() {
-        System.out.println(
-                "• 1 - Balansa bax\n" +
-                        "• 2 - Pul çıxar\n" +
-                        "• 3 - Pul yatır \n" +
-                        "• 4 - Çıxış \n");
-    }
+
 
     public static int withdraw(int minus, int balance) {
 
