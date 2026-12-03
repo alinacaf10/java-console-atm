@@ -13,7 +13,7 @@ A simple console-based ATM application written in Java to practice core concepts
 
 - `com.bob.jira1.Main` - Handles the main menu loop and user interaction.
 - `com.bob.jira1.service.AtmService` - Contains the PIN check and balance calculation methods.
-
+- `com.bob.jira1.ui.AtmMenu`
 ## How to Run
 
 1. Clone the repository:
