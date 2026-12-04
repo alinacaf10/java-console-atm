@@ -3,20 +3,24 @@ package com.bob.jira1.service;
 import java.util.Scanner;
 
 public class AtmService {
-    public static boolean checkPin(Scanner sc, int pin) {
-        System.out.println("Xosh geldiniz PIN daxil edin!");
+    public static int checkPin(Scanner sc, int[] check) {
         int count = 3;
-        while (pin != sc.nextInt()) {
+        while (count > 0) {
+            int pin = sc.nextInt();
+            for (int i = 0; i < check.length; i++) {
+                if (pin == check[i]) {
+                    System.out.println("Dogrudur");
+                    return i;
+                }
+            }
+
+
             count--;
-            if (count == 0) {
-                System.out.println("Kartiniz bloklandi");
-                return false;
-            } else
-                System.out.println("Pin sehvdir, Qalan cehd sayi:" + count);
+            System.out.println("Pin sehvdir, Qalan cehd sayi:" + count);
         }
-        System.out.println("Dogrudur\n" +
-                "Emeliyyati secin\n");
-        return true;
+
+        System.out.println("Kartiniz bloklandi");
+        return -1;
     }
 
 

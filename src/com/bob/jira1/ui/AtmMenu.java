@@ -5,35 +5,41 @@ import java.util.Scanner;
 import static com.bob.jira1.service.AtmService.*;
 
 public class AtmMenu {
-    public static void start(int operation, int balance) {
+    public static void start(int operation) {
+        String[] users = {"Ali", "Farhad"};
+        int[] pins = {1234, 4213};
+        int[] balances = {1000, 2000};
+
         String[] history = new String[5];
         int historyCount = 0;
+        System.out.println("Xosh geldiniz PIN daxil edin!");
         Scanner sc = new Scanner(System.in);
-
-        if (checkPin(sc, 1234)) {
+        int user = checkPin(sc, pins);
+        if (user != -1) {
+            System.out.println(users[user] + " Emeliyyat secin!");
 
             while (operation != 5) {
                 showMenu();
                 operation = sc.nextInt();
                 switch (operation) {
                     case 1:
-                        System.out.println("Balans:" + balance);
+                        System.out.println("Balans:" + balances[user]);
                         break;
                     case 2:
                         System.out.println("Mexaric Meblegi daxil edin");
                         int minus = sc.nextInt();
-                        int oldBalance = balance;
-                        balance = withdraw(minus, balance);
-                        if (balance < oldBalance) {
+                        int oldBalance = balances[user];
+                        balances[user] = withdraw(minus, balances[user]);
+                        if (balances[user] < oldBalance) {
                             historyCount = addHistory(history, historyCount, "Mexaric: " + minus);
                         }
                         break;
                     case 3:
                         System.out.println("Medaxil Meblegi daxil edin");
                         int plus = sc.nextInt();
-                        int oldBalance2 = balance;
-                        balance = addToCard(plus, balance);
-                        if (balance > oldBalance2) {
+                        int oldBalance2 = balances[user];
+                        balances[user] = addToCard(plus, balances[user]);
+                        if (balances[user] > oldBalance2) {
                             historyCount = addHistory(history, historyCount, "Medaxil: " + plus);
                         }
                         break;
@@ -49,6 +55,7 @@ public class AtmMenu {
                 }
             }
         }
+
         sc.close();
     }
 
