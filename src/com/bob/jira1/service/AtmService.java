@@ -20,7 +20,6 @@ public class AtmService {
     }
 
 
-
     public static int withdraw(int minus, int balance) {
 
         if (minus <= 0)
@@ -42,21 +41,20 @@ public class AtmService {
         return balance;
     }
 
-    public static int addHistory(String[] history,int count,String product){
-        if (count<history.length){
-            history[count]=product;
+    public static int addHistory(String[] history, int count, String product) {
+        if (count < history.length) {
+            history[count] = product;
             count++;
-        }
-
-        else {
-            for (int i = 0; i < history.length-1; i++) {
-                history[i]=history[i+1];
+        } else {
+            for (int i = 0; i < history.length - 1; i++) {
+                history[i] = history[i + 1];
             }
-            history[history.length-1]=product;
+            history[history.length - 1] = product;
         }
         return count;
     }
-    public static void  printHistory(String[] history,int count){
+
+    public static void printHistory(String[] history, int count) {
         System.out.println("Tarixce");
         for (int i = 0; i < count; i++) {
             System.out.println(history[i]);
