@@ -2,7 +2,6 @@ package com.bob.jira1;
 
 import com.bob.jira1.ui.AtmMenu;
 
-import java.util.Scanner;
 
 
 public class Main {

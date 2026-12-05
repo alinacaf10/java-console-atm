@@ -1,5 +1,6 @@
 package com.bob.jira1.service;
 
+
 import java.util.Scanner;
 
 public class AtmService {
@@ -22,7 +23,6 @@ public class AtmService {
         System.out.println("Kartiniz bloklandi");
         return -1;
     }
-
 
     public static int withdraw(int minus, int balance) {
 
@@ -64,4 +64,32 @@ public class AtmService {
             System.out.println(history[i]);
         }
     }
+
+    public static int findUserIndex(String[] users, String userName) {
+        String cleanName = userName.trim();
+        for (int i = 0; i < users.length; i++) {
+            if (cleanName.equalsIgnoreCase(users[i])) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public static boolean transfer(int[] balances, int senderIndex, int receiverIndex, int amount) {
+        if (amount <= 0) {
+            System.out.println("Menfi ve ya sifir daxil ede bilmezsiniz");
+            return false;
+        }
+        if (senderIndex == receiverIndex) {
+            return false;
+        }
+        if (balances[senderIndex] < amount) {
+            System.out.println("Kifayet qeder mebleg yoxdur");
+            return false;
+        }
+        balances[senderIndex] -= amount;
+        balances[receiverIndex] += amount;
+        return true;
+    }
+
 }

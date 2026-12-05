@@ -18,7 +18,7 @@ public class AtmMenu {
         if (user != -1) {
             System.out.println(users[user] + " Emeliyyat secin!");
 
-            while (operation != 5) {
+            while (operation != 6) {
                 showMenu();
                 operation = sc.nextInt();
                 switch (operation) {
@@ -47,6 +47,24 @@ public class AtmMenu {
                         printHistory(history, historyCount);
                         break;
                     case 5:
+                        System.out.println("Kocurme edilen sexsin adini daxil edin");
+                        String receiverName = sc.next();
+                        int receiver = findUserIndex(users, receiverName);
+                        if (receiver == -1) {
+                            System.out.println("Bele user yoxdur");
+                            break;
+                        }
+                        if (user == receiver) {
+                            System.out.println("Hesabiniza kocurme ede bilmezsiniz");
+                            break;
+                        }
+                        System.out.println("Meblegi daxil edin");
+                        int amount = sc.nextInt();
+                        if (transfer(balances, user, receiver, amount)) {
+                            historyCount = addHistory(history, historyCount, "Mexaric(Kocurme) " + amount);
+                        }
+                        break;
+                    case 6:
                         System.out.println("Tesekkurler");
                         break;
                     default:
@@ -65,6 +83,7 @@ public class AtmMenu {
                         "• 2 - Pul çıxar\n" +
                         "• 3 - Pul yatır \n" +
                         "• 4 - Tarixce \n" +
-                        "• 5 - Çıxış \n");
+                        "• 5 - Kocurme \n" +
+                        "• 6 - Çıxış \n");
     }
 }
