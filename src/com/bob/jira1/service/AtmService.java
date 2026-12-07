@@ -1,17 +1,19 @@
 package com.bob.jira1.service;
 
 
+import com.bob.jira1.model.Account;
+
 import java.util.Scanner;
 
 public class AtmService {
-    public static int checkPin(Scanner sc, int[] check) {
+    public static Account checkPin(Scanner sc, Account[] accounts) {
         int count = 3;
         while (count > 0) {
             int pin = sc.nextInt();
-            for (int i = 0; i < check.length; i++) {
-                if (pin == check[i]) {
+            for (int i = 0; i < accounts.length; i++) {
+                if (pin == accounts[i].getPin()) {
                     System.out.println("Dogrudur");
-                    return i;
+                    return accounts[i];
                 }
             }
 
@@ -21,74 +23,77 @@ public class AtmService {
         }
 
         System.out.println("Kartiniz bloklandi");
-        return -1;
+        return null;
     }
 
-    public static int withdraw(int minus, int balance) {
+    public static void withdraw(int minus, Account account) {
 
         if (minus <= 0)
             System.out.println("Menfi ve ya 0 daxil etmeyin!");
-        else if (balance < minus)
+        else if (account.getBalance() < minus)
             System.out.println("Dogru reqem daxil edin!");
         else {
-            balance -= minus;
+            account.setBalance(account.getBalance() - minus);
         }
-        return balance;
     }
 
-    public static int addToCard(int plus, int balance) {
+    public static void addToCard(int plus, Account account) {
         if (plus <= 0)
             System.out.println("Menfi ve ya 0 daxil etmeyin!");
         else {
-            balance += plus;
+            account.setBalance(account.getBalance() + plus);
         }
-        return balance;
     }
 
-    public static int addHistory(String[] history, int count, String product) {
+    public static void addHistory(Account account, String product) {
+        String[] history = account.getHistory();
+        int count = account.getHistoryCount();
         if (count < history.length) {
             history[count] = product;
             count++;
+            account.setHistoryCount(count);
         } else {
             for (int i = 0; i < history.length - 1; i++) {
                 history[i] = history[i + 1];
             }
             history[history.length - 1] = product;
         }
-        return count;
     }
 
-    public static void printHistory(String[] history, int count) {
-        System.out.println("Tarixce");
-        for (int i = 0; i < count; i++) {
-            System.out.println(history[i]);
-        }
-    }
 
-    public static int findUserIndex(String[] users, String userName) {
+    public static Account findAccount(Account[] accounts, String userName) {
         String cleanName = userName.trim();
-        for (int i = 0; i < users.length; i++) {
-            if (cleanName.equalsIgnoreCase(users[i])) {
-                return i;
+        for (int i = 0; i < accounts.length; i++) {
+            if (cleanName.equalsIgnoreCase(accounts[i].getName())) {
+                return accounts[i];
             }
         }
-        return -1;
+        return null;
     }
 
-    public static boolean transfer(int[] balances, int senderIndex, int receiverIndex, int amount) {
+    public static void printHistory(Account account) {
+        System.out.println("Tarixce");
+        for (int i = 0; i < account.getHistory().length; i++) {
+            if ((account.getHistory()[i]) != null) {
+                System.out.println(account.getHistory()[i]);
+            }
+        }
+    }
+
+    public static boolean transfer(Account sender, Account receiver, int amount) {
         if (amount <= 0) {
             System.out.println("Menfi ve ya sifir daxil ede bilmezsiniz");
             return false;
         }
-        if (senderIndex == receiverIndex) {
+        if (sender == receiver) {
             return false;
         }
-        if (balances[senderIndex] < amount) {
+        if (sender.getBalance() < amount) {
             System.out.println("Kifayet qeder mebleg yoxdur");
             return false;
         }
-        balances[senderIndex] -= amount;
-        balances[receiverIndex] += amount;
+        sender.setBalance(sender.getBalance() - amount);
+        receiver.setBalance(receiver.getBalance() + amount);
         return true;
     }
 
