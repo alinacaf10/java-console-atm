@@ -17,8 +17,7 @@ public class AtmMenu {
         Account account = checkPin(sc, accounts);
         if (account != null) {
             System.out.println(account.getName() + " Emeliyyat secin!");
-
-            while (operation != 7) {
+            while (operation != 8) {
                 showMenu();
                 operation = sc.nextInt();
                 switch (operation) {
@@ -74,14 +73,29 @@ public class AtmMenu {
                             System.out.println("Yeni sifre Tesdiq edin");
                             int newPass2 = sc.nextInt();
                             if (newPass == newPass2) {
-                               if (changePin(account, newPass)){
-                                   addHistory(account,"PIN deyishdi");
-                               }
+                                if (changePin(account, newPass)) {
+                                    addHistory(account, "PIN deyishdi");
+                                }
                             } else System.out.println("Sifre uyusmur");
-                        }
-                        else System.out.println("Kohne sifre sehvdir");
+                        } else System.out.println("Kohne sifre sehvdir");
                         break;
+
                     case 7:
+                        Account newAccount = changeUser(accounts, sc);
+                        if (newAccount != null) {
+                            if (account != newAccount) {
+                                System.out.println(newAccount.getName() + " Xosh geldiniz");
+                                account = newAccount;
+                            } else {
+                                System.out.println("Eyni userdesiniz");
+                            }
+                        } else {
+                            operation = 8;
+                            System.out.println("Tesekkurler");
+
+                        }
+                        break;
+                    case 8:
                         System.out.println("Tesekkurler");
                         break;
                     default:
@@ -102,6 +116,7 @@ public class AtmMenu {
                         "• 4 - Tarixce \n" +
                         "• 5 - Kocurme \n" +
                         "• 6 - PIN-i deyish \n" +
-                        "• 7 - Çıxış \n");
+                        "• 7 - User-i deyish \n" +
+                        "• 8 - Çıxış \n");
     }
 }

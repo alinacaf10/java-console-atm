@@ -111,4 +111,10 @@ public class AtmService {
         return false;
 
     }
+
+    public static Account changeUser(Account[] account,Scanner sc){
+        System.out.println("Sifre daxil edin");
+        return checkPin(sc,account);
+
+    }
 }
