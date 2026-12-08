@@ -18,7 +18,7 @@ public class AtmMenu {
         if (account != null) {
             System.out.println(account.getName() + " Emeliyyat secin!");
 
-            while (operation != 6) {
+            while (operation != 7) {
                 showMenu();
                 operation = sc.nextInt();
                 switch (operation) {
@@ -66,6 +66,22 @@ public class AtmMenu {
                         }
                         break;
                     case 6:
+                        System.out.println("Kohne sifre daxil edin");
+                        int oldPass = sc.nextInt();
+                        if (oldPass == account.getPin()) {
+                            System.out.println("Yeni sifre daxil edin");
+                            int newPass = sc.nextInt();
+                            System.out.println("Yeni sifre Tesdiq edin");
+                            int newPass2 = sc.nextInt();
+                            if (newPass == newPass2) {
+                               if (changePin(account, newPass)){
+                                   addHistory(account,"PIN deyishdi");
+                               }
+                            } else System.out.println("Sifre uyusmur");
+                        }
+                        else System.out.println("Kohne sifre sehvdir");
+                        break;
+                    case 7:
                         System.out.println("Tesekkurler");
                         break;
                     default:
@@ -85,6 +101,7 @@ public class AtmMenu {
                         "• 3 - Pul yatır \n" +
                         "• 4 - Tarixce \n" +
                         "• 5 - Kocurme \n" +
-                        "• 6 - Çıxış \n");
+                        "• 6 - PIN-i deyish \n" +
+                        "• 7 - Çıxış \n");
     }
 }

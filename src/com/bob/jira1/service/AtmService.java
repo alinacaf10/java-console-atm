@@ -60,7 +60,6 @@ public class AtmService {
         }
     }
 
-
     public static Account findAccount(Account[] accounts, String userName) {
         String cleanName = userName.trim();
         for (int i = 0; i < accounts.length; i++) {
@@ -97,4 +96,19 @@ public class AtmService {
         return true;
     }
 
+    public static boolean changePin(Account account, int newPass) {
+        if (newPass >= 1000 && newPass <= 9999) {
+            if (newPass == account.getPin()) {
+                System.out.println("Kohne ile yeni eyni ola bilmez");
+                return false;
+            } else {
+                account.setPin(newPass);
+                System.out.println("Sifre ugurla deyisdi");
+                return true;
+            }
+        }
+        System.out.println("Sifre 4 reqemli olmalidir");
+        return false;
+
+    }
 }
