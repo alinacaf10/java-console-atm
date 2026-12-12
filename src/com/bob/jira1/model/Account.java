@@ -6,6 +6,7 @@ public class Account {
     private int balance;
     private String[] history;
     private int historyCount;
+    private int totalAccounts=0;
 
     public Account() {
     }
@@ -55,11 +56,16 @@ public class Account {
         return this;
     }
 
+    public int getTotalAccounts() {
+        return totalAccounts;
+    }
+
     public Account(String name, int pin, int balance) {
         this.name = name;
         this.pin = pin;
         this.balance = balance;
         this.history=new String[5];
-
+        totalAccounts++;
     }
+
 }

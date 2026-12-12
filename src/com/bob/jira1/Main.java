@@ -1,15 +1,16 @@
 package com.bob.jira1;
 
+import com.bob.jira1.service.AtmService;
 import com.bob.jira1.ui.AtmMenu;
 
-import java.util.Scanner;
 
 
 public class Main {
 
 
     public static void main(String[] args) {
-            AtmMenu.start(1);
+        AtmService service=new AtmService();
+        new AtmMenu(service).start(1);
 
 
 

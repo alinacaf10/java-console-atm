@@ -6,14 +6,14 @@ import com.bob.jira1.model.Account;
 import java.util.Scanner;
 
 public class AtmService {
-    public static Account checkPin(Scanner sc, Account[] accounts) {
+    public Account checkPin(Scanner sc, Account[] accounts) {
         int count = 3;
         while (count > 0) {
             int pin = sc.nextInt();
-            for (int i = 0; i < accounts.length; i++) {
-                if (pin == accounts[i].getPin()) {
+            for (Account account : accounts) {
+                if (pin == account.getPin()) {
                     System.out.println("Dogrudur");
-                    return accounts[i];
+                    return account;
                 }
             }
 
@@ -26,7 +26,7 @@ public class AtmService {
         return null;
     }
 
-    public static void withdraw(int minus, Account account) {
+    public void withdraw(int minus, Account account) {
 
         if (minus <= 0)
             System.out.println("Menfi ve ya 0 daxil etmeyin!");
@@ -37,7 +37,7 @@ public class AtmService {
         }
     }
 
-    public static void addToCard(int plus, Account account) {
+    public void addToCard(int plus, Account account) {
         if (plus <= 0)
             System.out.println("Menfi ve ya 0 daxil etmeyin!");
         else {
@@ -45,7 +45,7 @@ public class AtmService {
         }
     }
 
-    public static void addHistory(Account account, String product) {
+    public void addHistory(Account account, String product) {
         String[] history = account.getHistory();
         int count = account.getHistoryCount();
         if (count < history.length) {
@@ -60,17 +60,17 @@ public class AtmService {
         }
     }
 
-    public static Account findAccount(Account[] accounts, String userName) {
+    public Account findAccount(Account[] accounts, String userName) {
         String cleanName = userName.trim();
-        for (int i = 0; i < accounts.length; i++) {
-            if (cleanName.equalsIgnoreCase(accounts[i].getName())) {
-                return accounts[i];
+        for (Account account : accounts) {
+            if (cleanName.equalsIgnoreCase(account.getName())) {
+                return account;
             }
         }
         return null;
     }
 
-    public static void printHistory(Account account) {
+    public void printHistory(Account account) {
         System.out.println("Tarixce");
         for (int i = 0; i < account.getHistory().length; i++) {
             if ((account.getHistory()[i]) != null) {
@@ -79,7 +79,7 @@ public class AtmService {
         }
     }
 
-    public static boolean transfer(Account sender, Account receiver, int amount) {
+    public boolean transfer(Account sender, Account receiver, int amount) {
         if (amount <= 0) {
             System.out.println("Menfi ve ya sifir daxil ede bilmezsiniz");
             return false;
@@ -96,7 +96,7 @@ public class AtmService {
         return true;
     }
 
-    public static boolean changePin(Account account, int newPass) {
+    public boolean changePin(Account account, int newPass) {
         if (newPass >= 1000 && newPass <= 9999) {
             if (newPass == account.getPin()) {
                 System.out.println("Kohne ile yeni eyni ola bilmez");
@@ -112,7 +112,7 @@ public class AtmService {
 
     }
 
-    public static Account changeUser(Account[] account,Scanner sc){
+    public Account changeUser(Account[] account,Scanner sc){
         System.out.println("Sifre daxil edin");
         return checkPin(sc,account);
 
